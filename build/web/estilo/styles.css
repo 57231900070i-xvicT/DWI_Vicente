@@ -1,0 +1,110 @@
+body{
+    background: #F8F4FF;
+    font-family: Arial, sans-serif;
+    padding: 30px;
+}
+
+#form_registro{
+    width: 500px;
+    margin: auto;
+    background: #FFFDFD;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(180, 180, 180, .3);
+}
+
+#form_registro h2{
+    text-align: center;
+    color: #8E9AAF;
+    margin-bottom: 20px;
+}
+
+#form_registro input[type=text]{
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+    border: 1px solid #D8D4F2;
+    border-radius: 8px;
+    background: #FCFBFF;
+}
+
+#form_registro input[type=text]:focus{
+    outline: none;
+    border-color: #B8C0FF;
+    background: #FFFFFF;
+}
+
+#form_registro input[type=submit]{
+    width: 100%;
+    padding: 10px;
+    background: #B8C0FF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#form_registro input[type=submit]:hover{
+    background: #A5B4FC;
+}
+
+table{
+    width: 90%;
+    margin: 40px auto;
+    background: #FFFDFD;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 3px 12px rgba(180, 180, 180, .2);
+}
+
+caption{
+    font-size: 24px;
+    font-weight: bold;
+    color: #8E9AAF;
+    margin-bottom: 15px;
+    caption-side: top;
+}
+
+th{
+    background: #CDB4DB;
+    color: #4A4E69;
+    padding: 12px;
+}
+
+td{
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #F0E6EF;
+}
+
+tr:hover{
+    background: #F7F1FF;
+}
+
+.btn-editar{
+    background: #BDE0C4;
+    color: #355070;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-eliminar{
+    background: #FFCAD4;
+    color: #7A3E48;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-editar:hover{
+    background: #A8D5B5;
+}
+
+.btn-eliminar:hover{
+    background: #F4B6C2;
+}
