@@ -8,17 +8,21 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-public class DAOAlumno {
+public class DAOAlumno 
+
+{
       private Connection con;
     private PreparedStatement ps;
     private ResultSet rs;
     private Alumno alumno;
     
 public ArrayList<Alumno> listar()  
+
 {
     ArrayList<Alumno>list = new ArrayList<>();
     String sql="SELECT * FROM alumnos";
-    try{
+    try
+    {
         con=ConexionMySQL.getConnection();
         ps=con.prepareStatement(sql);
         rs=ps.executeQuery();
@@ -140,6 +144,7 @@ public boolean agregar(Alumno alumno)
     return true;
 }
 public boolean editar(Alumno alumno, int old)
+
 {
     String sql="UPDATE alumnos SET " +
                " NL      = "  + alumno.getNL()       + "," +

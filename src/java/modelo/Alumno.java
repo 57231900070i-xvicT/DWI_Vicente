@@ -1,7 +1,8 @@
 
 package modelo;
 
-public class Alumno {
+public class Alumno 
+{
     private int NL;
     private String Nombre;
     private String Paterno;
@@ -22,35 +23,45 @@ public class Alumno {
         this.Materno = Materno;
     }
 
-    public void setNL(int NL) {
+    public void setNL(int NL)
+    
+    {
         this.NL = NL;
     }
 
-    public void setNombre(String Nombre) {
+    public void setNombre(String Nombre) 
+    
+    {
         this.Nombre = Nombre;
     }
 
-    public void setPaterno(String Paterno) {
+    public void setPaterno(String Paterno) 
+    {
         this.Paterno = Paterno;
     }
 
-    public void setMaterno(String Materno) {
+    public void setMaterno(String Materno) 
+    {
         this.Materno = Materno;
     }
 
-    public int getNL() {
+    public int getNL() 
+    {
         return NL;
     }
 
-    public String getNombre() {
+    public String getNombre() 
+    {
         return Nombre;
     }
 
-    public String getPaterno() {
+    public String getPaterno() 
+    {
         return Paterno;
     }
 
-    public String getMaterno() {
+    public String getMaterno() 
+    {
         return Materno;
     }
     

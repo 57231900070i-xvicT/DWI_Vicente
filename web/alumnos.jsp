@@ -1,13 +1,10 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="modelo.Alumno"%>
 <%@page import="dao.DAOAlumno"%>
-
 <%!
     DAOAlumno lista = new DAOAlumno();
     Alumno edit = null;
 %>
-
-
 <%
     edit = null;
     if (request.getAttribute("edit") != null)
@@ -15,7 +12,6 @@
         edit = (Alumno) request.getAttribute("edit");
     }
 %>    
-
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -23,7 +19,15 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="estilo/styles.css">
     </head>
-   <div id="form_registro">
+    <body>
+
+        <div style="text-align:right; padding: 15px 60px;">
+            Sesión: <strong><%= session.getAttribute("rol")%></strong>
+            &nbsp;|&nbsp;
+            <a href="<%= request.getContextPath()%>/Logout">Cerrar sesión</a>
+        </div>
+
+        <div id="form_registro">
             <h2><%= (edit != null) ? "Modificar calificaciones" : "Registro de calificaciones"%></h2>
             <form method="post">  <!-- form method="post" action="SAlumno" -->
                 <input type="hidden"  name="accion"   id="accion"   value="<%= (edit != null) ? "Modificar" : "Agregar"%>" />

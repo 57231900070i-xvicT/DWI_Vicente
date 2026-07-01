@@ -1,6 +1,6 @@
 
 package control;
-
+ 
 import modelo.Alumno;
 import dao.DAOAlumno;
 import jakarta.servlet.RequestDispatcher;
@@ -12,21 +12,25 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+ 
+@WebServlet("/SAlumno")
+public class Servlet_Alumno extends HttpServlet 
 
-@WebServlet("/SAlumno") public class Servlet_Alumno extends HttpServlet {
-
+{
+ 
     private Alumno alumno;
     private DAOAlumno dao;
-    
+ 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
     {
         response.setContentType("text/html;charset=UTF-8");
         Alumno edit = null;
-
+ 
         try
         {
             String accion = request.getParameter("accion");
-
+            String contextPath = request.getContextPath();
+ 
             if ("Agregar".equals(accion))
             {
                 alumno = new Alumno();
@@ -34,23 +38,22 @@ import java.util.logging.Logger;
                 alumno.setNombre(request.getParameter("tfNombre"));
                 alumno.setPaterno(request.getParameter("tfPaterno"));
                 alumno.setMaterno(request.getParameter("tfMaterno"));
-
+ 
                 dao = new DAOAlumno();
                 dao.agregar(alumno);
-
-                request.setAttribute("edit", edit);
-
-                RequestDispatcher rd = getServletContext().getRequestDispatcher("/alumnos.jsp");
-                rd.forward(request, response);
+                
+                response.sendRedirect(contextPath + "/SAlumno");
+                return;
             }
             else if ("Editar".equals(accion))
             {
                 dao = new DAOAlumno();
                 edit = dao.buscar(Integer.parseInt(request.getParameter("tfNL")));
                 request.setAttribute("edit", edit);
-
+ 
                 RequestDispatcher rd = getServletContext().getRequestDispatcher("/alumnos.jsp");
                 rd.forward(request, response);
+                return;
             }
             else if ("Modificar".equals(accion))
             {
@@ -59,40 +62,38 @@ import java.util.logging.Logger;
                 alumno.setNombre(request.getParameter("tfNombre"));
                 alumno.setPaterno(request.getParameter("tfPaterno"));
                 alumno.setMaterno(request.getParameter("tfMaterno"));
-
+ 
                 dao = new DAOAlumno();
                 dao.editar(alumno, Integer.parseInt(request.getParameter("tfNLOld")));
-
-                edit = null;
-                request.setAttribute("edit", edit);
-
-                RequestDispatcher rd = getServletContext().getRequestDispatcher("/alumnos.jsp");
-                rd.forward(request, response);
+ 
+                response.sendRedirect(contextPath + "/SAlumno");
+                return;
             }
             else if ("Eliminar".equals(accion))
             {
                 int nl = Integer.parseInt(request.getParameter("tfNL"));
                 dao = new DAOAlumno();
                 dao.eliminar(nl);
-
-                request.setAttribute("edit", edit);
-                RequestDispatcher rd = getServletContext().getRequestDispatcher("/alumnos.jsp");
-                rd.forward(request, response);
+ 
+                response.sendRedirect(contextPath + "/SAlumno");
+                return;
             }
             else
             {
+               
                 request.setAttribute("edit", edit);
-
+ 
                 RequestDispatcher rd = getServletContext().getRequestDispatcher("/alumnos.jsp");
                 rd.forward(request, response);
             }
-
+ 
         }
         catch (IOException | ServletException ex)
         {
             Logger.getLogger(Servlet_Alumno.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
+ 
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
